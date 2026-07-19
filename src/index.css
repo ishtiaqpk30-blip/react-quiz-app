@@ -1,0 +1,523 @@
+/* ==========================================================================
+   Quizory — Design Tokens
+   Palette:  navy-950 #071A33 · navy-900 #0B2545 · blue-500 #2F6FE4
+             gray-100 #F1F4F8 · white #FFFFFF · gold #F2B705
+             silver #B9C2CE · bronze #C97A4A
+   Type:     Sora (display) · Inter (body) · JetBrains Mono (numeric/data)
+   Signature: the "integrity ring" — a glass countdown disc with a
+              conic-gradient sweep and mono-spaced digits, echoed as a
+              scantron dot-grid texture across every surface.
+   ========================================================================== */
+
+:root {
+  --navy-950: #071a33;
+  --navy-900: #0b2545;
+  --navy-800: #123063;
+  --navy-700: #1d3e6e;
+  --blue-500: #2f6fe4;
+  --blue-400: #5a8ff2;
+  --gray-100: #f1f4f8;
+  --gray-200: #e3e8ef;
+  --gray-400: #9aa7b8;
+  --white: #ffffff;
+  --gold: #f2b705;
+  --silver: #b9c2ce;
+  --bronze: #c97a4a;
+  --success: #24a66d;
+  --danger: #e5484d;
+
+  --bg: var(--gray-100);
+  --surface: rgba(255, 255, 255, 0.66);
+  --surface-solid: #ffffff;
+  --text: var(--navy-900);
+  --text-muted: #5b6b85;
+  --border: rgba(11, 37, 69, 0.1);
+  --shadow: 0 20px 60px -20px rgba(11, 37, 69, 0.35);
+
+  --font-display: 'Sora', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --radius-lg: 22px;
+  --radius-md: 14px;
+  --radius-sm: 9px;
+}
+
+[data-theme='dark'] {
+  --bg: var(--navy-950);
+  --surface: rgba(18, 48, 99, 0.5);
+  --surface-solid: #0e2a52;
+  --text: #eef2f9;
+  --text-muted: #9fb0c9;
+  --border: rgba(255, 255, 255, 0.09);
+  --shadow: 0 20px 60px -20px rgba(0, 0, 0, 0.6);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--text);
+  background:
+    radial-gradient(circle at 6px 6px, rgba(11, 37, 69, 0.06) 1.4px, transparent 0),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg) 100%);
+  background-size: 26px 26px, 100% 100%;
+  background-color: var(--bg);
+  transition: background-color 0.35s ease, color 0.35s ease;
+  min-height: 100%;
+}
+
+[data-theme='dark'] body {
+  background:
+    radial-gradient(circle at 6px 6px, rgba(255, 255, 255, 0.05) 1.4px, transparent 0),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg) 100%);
+  background-size: 26px 26px, 100% 100%;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+a {
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--blue-400);
+  color: #fff;
+}
+
+/* ---------- Layout shell ---------- */
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-container {
+  flex: 1;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 32px 20px 64px;
+}
+
+/* ---------- Glass surfaces ---------- */
+.glass-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: var(--shadow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.glass-card.hoverable:hover {
+  transform: translateY(-4px);
+  border-color: rgba(47, 111, 228, 0.35);
+}
+
+.glass-panel {
+  background: var(--surface-solid);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+
+/* ---------- Buttons ---------- */
+.btn-quiz {
+  font-family: var(--font-display);
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 12px 28px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+}
+
+.btn-quiz:active {
+  transform: scale(0.97);
+}
+
+.btn-quiz-primary {
+  background: linear-gradient(135deg, var(--blue-500), var(--navy-800));
+  color: #fff;
+  box-shadow: 0 12px 24px -10px rgba(47, 111, 228, 0.55);
+}
+
+.btn-quiz-primary:hover {
+  box-shadow: 0 16px 30px -8px rgba(47, 111, 228, 0.65);
+  transform: translateY(-2px);
+  color: #fff;
+}
+
+.btn-quiz-outline {
+  background: transparent;
+  border: 1.5px solid var(--border);
+  color: var(--text);
+}
+
+.btn-quiz-outline:hover {
+  border-color: var(--blue-500);
+  color: var(--blue-500);
+  transform: translateY(-2px);
+}
+
+.btn-quiz-ghost {
+  background: rgba(47, 111, 228, 0.08);
+  color: var(--blue-500);
+}
+
+.btn-quiz-ghost:hover {
+  background: rgba(47, 111, 228, 0.16);
+}
+
+.btn-quiz:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ---------- Navbar ---------- */
+.quiz-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand-mark {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.35rem;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-mark .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--blue-500);
+  box-shadow: 0 0 0 4px rgba(47, 111, 228, 0.2);
+}
+
+.nav-link-quiz {
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  padding: 8px 14px;
+  border-radius: 999px;
+  transition: all 0.2s ease;
+}
+
+.nav-link-quiz:hover,
+.nav-link-quiz.active {
+  color: var(--blue-500);
+  background: rgba(47, 111, 228, 0.1);
+}
+
+.theme-toggle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface-solid);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--text);
+  transition: transform 0.2s ease;
+}
+.theme-toggle:hover {
+  transform: rotate(20deg);
+}
+
+/* ---------- Integrity Ring (signature timer) ---------- */
+.integrity-ring {
+  --pct: 100;
+  position: relative;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(closest-side, var(--surface-solid) 72%, transparent 73% 100%),
+    conic-gradient(var(--blue-500) calc(var(--pct) * 1%), var(--gray-200) 0);
+  transition: background 0.9s linear;
+}
+
+[data-theme='dark'] .integrity-ring {
+  background:
+    radial-gradient(closest-side, var(--surface-solid) 72%, transparent 73% 100%),
+    conic-gradient(var(--blue-500) calc(var(--pct) * 1%), rgba(255,255,255,0.08) 0);
+}
+
+.integrity-ring.urgent {
+  background:
+    radial-gradient(closest-side, var(--surface-solid) 72%, transparent 73% 100%),
+    conic-gradient(var(--danger) calc(var(--pct) * 1%), var(--gray-200) 0);
+  animation: pulse-ring 0.85s ease-in-out infinite;
+}
+
+@keyframes pulse-ring {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.integrity-ring .ring-value {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1.6rem;
+  color: var(--text);
+}
+
+/* ---------- Progress bar ---------- */
+.quiz-progress {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--gray-200);
+  overflow: hidden;
+}
+[data-theme='dark'] .quiz-progress {
+  background: rgba(255,255,255,0.08);
+}
+.quiz-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--blue-500), var(--blue-400));
+  transition: width 0.4s ease;
+}
+
+/* ---------- Option buttons ---------- */
+.option-btn {
+  width: 100%;
+  text-align: left;
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border);
+  background: var(--surface-solid);
+  font-weight: 500;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: all 0.18s ease;
+  cursor: pointer;
+}
+.option-btn .opt-letter {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(47, 111, 228, 0.1);
+  color: var(--blue-500);
+  flex-shrink: 0;
+}
+.option-btn:hover:not(:disabled) {
+  border-color: var(--blue-500);
+  transform: translateX(3px);
+}
+.option-btn.selected {
+  border-color: var(--blue-500);
+  background: rgba(47, 111, 228, 0.1);
+}
+.option-btn.correct {
+  border-color: var(--success);
+  background: rgba(36, 166, 109, 0.12);
+}
+.option-btn.correct .opt-letter {
+  background: var(--success);
+  color: #fff;
+}
+.option-btn.wrong {
+  border-color: var(--danger);
+  background: rgba(229, 72, 77, 0.12);
+}
+.option-btn.wrong .opt-letter {
+  background: var(--danger);
+  color: #fff;
+}
+.option-btn:disabled {
+  cursor: default;
+}
+
+/* ---------- Category / Quiz cards ---------- */
+.category-card {
+  padding: 26px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+.category-card .icon-wrap {
+  width: 54px;
+  height: 54px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  margin-bottom: 16px;
+  color: #fff;
+}
+
+/* ---------- Stat cards ---------- */
+.stat-card {
+  padding: 22px;
+  text-align: left;
+}
+.stat-card .stat-value {
+  font-family: var(--font-mono);
+  font-size: 2rem;
+  font-weight: 700;
+}
+.stat-card .stat-label {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- Leaderboard ---------- */
+.leaderboard-table thead th {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  border: none;
+  padding-bottom: 14px;
+}
+.leaderboard-table tbody td {
+  vertical-align: middle;
+  border-color: var(--border);
+  padding: 14px 12px;
+  font-weight: 500;
+}
+.leaderboard-table tbody tr.top-rank td:first-child {
+  font-weight: 800;
+}
+.rank-medal {
+  font-size: 1.3rem;
+}
+
+/* ---------- Misc ---------- */
+.fade-in {
+  animation: fadeIn 0.5s ease both;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.loader-ring {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 4px solid var(--gray-200);
+  border-top-color: var(--blue-500);
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-muted);
+}
+
+.badge-diff-easy { background: rgba(36,166,109,0.14); color: var(--success); }
+.badge-diff-medium { background: rgba(242,183,5,0.16); color: #a87400; }
+.badge-diff-hard { background: rgba(229,72,77,0.14); color: var(--danger); }
+.badge-diff {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Confetti (lightweight, no dependency) */
+.confetti-piece {
+  position: fixed;
+  top: -10px;
+  width: 8px;
+  height: 14px;
+  opacity: 0.9;
+  animation: confetti-fall linear forwards;
+  z-index: 1000;
+  pointer-events: none;
+}
+@keyframes confetti-fall {
+  to {
+    transform: translateY(105vh) rotate(540deg);
+    opacity: 0.2;
+  }
+}
+
+/* Modal */
+.quiz-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(7, 26, 51, 0.55);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  padding: 20px;
+}
+.quiz-modal {
+  width: 100%;
+  max-width: 440px;
+  padding: 28px;
+}
+
+@media (max-width: 576px) {
+  .page-container { padding: 22px 14px 48px; }
+  .integrity-ring { width: 76px; height: 76px; }
+  .integrity-ring .ring-value { font-size: 1.25rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
